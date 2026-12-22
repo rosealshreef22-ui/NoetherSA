@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf1">
+  <meta name="description" content="ملخص مبسط لقوانين الحركة والقوى والمتجهات للصف الأول الثانوي.">
+  <title>ملخص قوانين الفيزياء | الصف الأول الثانوي</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23f8dfd2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='38' font-weight='bold' fill='%2358372e'%3EN%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #34231f;
+      --brown: #75483b;
+      --brown-dark: #58372e;
+      --peach: #f4c5b2;
+      --cream: #fffaf1;
+      --line: #e6c8b9;
+      --muted: #725f58;
+      --white: #fffefd;
+      --shadow: 0 12px 32px rgb(78 49 37 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(rgb(141 104 68 / 6%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(141 104 68 / 6%) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(100% - 32px, 1000px);
+      margin-inline: auto;
+      padding: 28px 0 44px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      justify-items: center;
+      padding: 30px 24px 24px;
+      text-align: center;
+      background: linear-gradient(135deg, #f8dfd2, #fcebe2);
+      border: 2px solid #aa7562;
+      border-radius: 24px;
+      box-shadow: 0 5px 0 #d6b0a0;
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      top: 50%;
+      color: #b47d68;
+      font-size: 36px;
+      transform: translateY(-50%);
+      opacity: .8;
+    }
+
+    .hero::before { content: "✧"; right: 28px; }
+    .hero::after { content: "✧"; left: 28px; }
+
+    .brand-logo {
+      display: block;
+      width: 88px;
+      height: 88px;
+      margin-bottom: 8px;
+      object-fit: cover;
+      border: 2px solid #aa7562;
+      border-radius: 50%;
+      background: var(--cream);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--brown-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 6vw, 3.25rem);
+      line-height: 1.25;
+    }
+
+    .sub {
+      margin: 5px 0 0;
+      color: var(--brown);
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+      font-weight: 600;
+    }
+
+    .intro {
+      max-width: 680px;
+      margin: 25px auto 30px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      color: var(--brown-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.7rem;
+      line-height: 1.5;
+    }
+
+    .video {
+      padding: 16px;
+      color: white;
+      background: #302625;
+      border: 1px solid #503c38;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-link {
+      position: relative;
+      display: grid;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgb(244 197 178 / 18%), transparent 34%),
+        linear-gradient(135deg, #342422, #171316 72%);
+      border-radius: 13px;
+      text-decoration: none;
+    }
+
+    .video-art {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 8px;
+      color: #f8dfd2;
+      text-align: center;
+    }
+
+    .video-art::before,
+    .video-art::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(34vw, 260px);
+      aspect-ratio: 1;
+      content: "";
+      border: 1px solid rgb(244 197 178 / 25%);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg) scaleY(.34);
+    }
+
+    .video-art::after {
+      transform: translate(-50%, -50%) rotate(28deg) scaleY(.34);
+    }
+
+    .video-art__atom {
+      position: relative;
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      line-height: 1;
+      text-shadow: 0 0 24px rgb(244 197 178 / 30%);
+    }
+
+    .video-art__caption {
+      position: relative;
+      padding-inline: 8px;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 600;
+      text-shadow: 0 2px 8px #000;
+    }
+
+    .video-art .play-button {
+      position: relative;
+      z-index: 1;
+      margin-top: 8px;
+      padding: 11px 22px;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: #d9231d;
+      border-radius: 12px;
+      box-shadow: 0 3px 14px rgb(0 0 0 / 40%);
+      transition: background .2s ease, transform .15s ease;
+    }
+
+    .video-link:hover .play-button,
+    .video-link:focus-visible .play-button {
+      background: #b81915;
+    }
+
+    .video-link::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: radial-gradient(ellipse at center, transparent 10%, rgb(0 0 0 / 22%));
+      pointer-events: none;
+    }
+
+    .video-link:active .play-button {
+      transform: translateY(1px);
+    }
+
+    .video-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 3px 0;
+    }
+
+    .hint {
+      margin: 0;
+      color: #e4d7d2;
+      font-size: .92rem;
+    }
+
+    .join-link {
+      padding: 8px 13px;
+      color: white;
+      font-weight: 600;
+      background: #d9231d;
+      border-radius: 9px;
+      text-decoration: none;
+      transition: background .2s ease;
+    }
+
+    .join-link:hover { background: #b81915; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .card {
+      padding: 20px 21px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      color: var(--brown);
+      font-size: 1.28rem;
+    }
+
+    .card ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding-inline-start: 20px;
+      line-height: 1.85;
+    }
+
+    .card li::marker { color: #bc826d; }
+
+    .formula {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      padding: 2px 8px;
+      color: #56352d;
+      font-family: "Times New Roman", serif;
+      font-size: 1.08em;
+      font-weight: 700;
+      white-space: nowrap;
+      background: #fff0e8;
+      border: 1px solid #f0d7ca;
+      border-radius: 7px;
+    }
+
+    .equations {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f8e6dc;
+      border: 1px solid #dfb9a7;
+      border-radius: 18px;
+    }
+
+    .equations .section-heading { margin-bottom: 12px; }
+
+    .eqrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .eqrow .formula {
+      flex: 1 1 190px;
+      padding: 12px 10px;
+      font-size: 1.18rem;
+      text-align: center;
+      background: #fffaf6;
+    }
+
+    .note {
+      margin: 16px 0 0;
+      padding: 12px 15px;
+      color: var(--muted);
+      background: rgb(255 255 255 / 62%);
+      border-right: 3px solid #ba826d;
+      border-radius: 8px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      margin-top: 25px;
+      color: var(--muted);
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    .footer strong {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--brown);
+    }
+
+    :focus-visible {
+      outline: 3px solid #8a5141;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 22px, 1000px); padding-top: 16px; }
+      .hero { padding: 20px 16px 19px; }
+      .brand-logo { width: 76px; height: 76px; }
+      .hero::before { right: 12px; font-size: 25px; }
+      .hero::after { left: 12px; font-size: 25px; }
+      .grid { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+      .card { padding: 17px; }
+      .video { padding: 10px; }
+      .video-meta { align-items: flex-start; }
+      .equations { padding: 16px; }
+      .eqrow .formula { flex-basis: 100%; }
+    }
+
+    @media print {
+      body { background: white; }
+      .wrap { width: 100%; padding: 0; }
+      .video { display: none; }
+      .hero, .card, .equations { box-shadow: none; break-inside: avoid; }
+      .grid { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img class="brand-logo" src="noether-logo.jpeg" alt="شعار NOETHER — ملخصات التحصيلي">
+      <h1>ملخص قوانين الفيزياء</h1>
+      <p class="sub">الصف الأول الثانوي</p>
+    </header>
+
+    <p class="intro">مراجعة مرئية ومبسطة لأهم قوانين الحركة والقوى والمتجهات، مع تذكير سريع بالوحدات ومعادلات الحركة.</p>
+
+    <section class="video" aria-labelledby="video-title">
+      <h2 id="video-title" class="section-heading" style="color:#fff;margin:0 0 12px">شاهد/ي الشرح المرئي</h2>
+      <a class="video-link" href="https://youtu.be/WEFe-hxfmSk" target="_blank" rel="noopener noreferrer" aria-label="شاهد/ي شرح قوانين الفيزياء على يوتيوب">
+        <span class="video-art" aria-hidden="true">
+          <span class="video-art__atom">⚛</span>
+          <span class="video-art__caption">ملخص قوانين الفيزياء</span>
+          <span class="play-button">▶ مشاهدة الفيديو</span>
+        </span>
+      </a>
+      <div class="video-meta">
+        <p class="hint">الفيديو يفتح على YouTube في نافذة جديدة.</p>
+        <a class="join-link" href="https://www.youtube.com/channel/UCjNfgk-1-d2G3Y_EwNkNjAQ/join" target="_blank" rel="noopener noreferrer">الانضمام إلى القناة</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="ملخص قوانين الفيزياء">
+      <article class="card">
+        <h2>الحركة والتسارع</h2>
+        <ul>
+          <li>السرعة المتجهة المتوسطة: <span class="formula">v̄ = Δd / Δt</span> — وحدتها m/s.</li>
+          <li>التسارع: <span class="formula">a = Δv / Δt</span> — وحدته m/s².</li>
+          <li>قانون نيوتن الثاني: <span class="formula">a = F / m</span>.</li>
+          <li>على سطح مائل أملس: <span class="formula">a = g sin θ</span>.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>القوى</h2>
+        <ul>
+          <li>وزن الجسم: <span class="formula">F<sub>g</sub> = mg</span> — وحدته N.</li>
+          <li>تحدث السرعة الحدية عندما تتوازن الجاذبية ومقاومة الهواء.</li>
+          <li>على سطح أفقي، عند عدم وجود تسارع عمودي: <span class="formula">F<sub>N</sub> = mg</span>.</li>
+          <li>الاحتكاك الحركي: <span class="formula">f<sub>k</sub> = μ<sub>k</sub>F<sub>N</sub></span>.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>المتجهات والحركة الدائرية</h2>
+        <ul>
+          <li>المركبتان: <span class="formula">A<sub>x</sub> = A cos θ</span> و <span class="formula">A<sub>y</sub> = A sin θ</span>.</li>
+          <li>السرعة المماسية: <span class="formula">v = rω</span>.</li>
+          <li>التسارع المركزي: <span class="formula">a<sub>c</sub> = v²/r = ω²r</span>.</li>
+          <li>القوة المركزية: <span class="formula">F<sub>c</sub> = ma<sub>c</sub></span>.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>تذكير بالوحدات</h2>
+        <ul>
+          <li>السرعة: متر لكل ثانية (m/s).</li>
+          <li>التسارع: متر لكل ثانية تربيع (m/s²).</li>
+          <li>القوة والوزن: نيوتن (N).</li>
+          <li>تأكد/ي من تحويل الوحدات قبل التعويض.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="equations" aria-labelledby="equations-title">
+      <h2 id="equations-title" class="section-heading">معادلات الحركة بتسارع ثابت (a أو g)</h2>
+      <div class="eqrow">
+        <span class="formula">v<sub>f</sub> = v<sub>i</sub> + at</span>
+        <span class="formula">v<sub>f</sub>² = v<sub>i</sub>² + 2ad</span>
+        <span class="formula">d = v<sub>i</sub>t + ½at²</span>
+      </div>
+      <p class="note">راجع/ي معنى كل رمز، وحدد/ي المعطيات والمطلوب قبل اختيار القانون.</p>
+    </section>
+
+    <footer class="footer">
+      <strong>إعداد NOETHER بكل حب</strong>
+    </footer>
+  </main>
+</body>
+</html>
